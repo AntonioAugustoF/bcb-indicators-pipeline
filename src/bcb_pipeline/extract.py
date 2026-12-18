@@ -29,3 +29,11 @@ def split_windows(start: date, end: date) -> list[tuple[date, date]]:
         current = normal_end + timedelta(days=1)
 
     return windows
+
+
+def fetch_full_series(series_code: int, start: date, end: date) -> list[dict]:
+    rows = []
+    for window_start, window_end in split_windows(start, end):
+        rows.extend(fetch_series(series_code, window_start, window_end))
+
+    return rows
