@@ -1,4 +1,4 @@
-from datetime import date
+from datetime import date, timedelta
 
 import requests
 
@@ -16,3 +16,16 @@ def fetch_series(series_code: int, start: date, end: date) -> list[dict]:
     )
     response.raise_for_status()
     return response.json()
+
+
+def split_windows(start: date, end: date) -> list[tuple[date, date]]:
+    windows = []
+    current = start
+
+    while current <= end:
+        normal_end = current.replace(year=current.year + 10) - timedelta(days=1)
+        window_end = min(normal_end, end)
+        windows.append((current, window_end))
+        current = normal_end + timedelta(days=1)
+
+    return windows
