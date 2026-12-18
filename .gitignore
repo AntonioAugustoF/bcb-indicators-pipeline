@@ -1,0 +1,29 @@
+# Virtual environment
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Packaging (created by pip install -e .)
+*.egg-info/
+build/
+dist/
+
+# Tool caches
+.pytest_cache/
+.ruff_cache/
+
+# Generated data (reproducible by running the pipeline, never committed)
+data/*.duckdb
+data/*.duckdb.wal
+
+# Logs
+*.log
+
+# Local secrets and settings
+.env
+
+# OS files
+.DS_Store
+Thumbs.db
