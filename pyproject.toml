@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bcb-indicators-pipeline"
+version = "0.1.0"
+description = "Incremental data pipeline: BCB economic series into DuckDB, with layered SQL and data-quality tests"
+requires-python = ">=3.13"
+dependencies = [
+    "requests>=2.31",
+    "duckdb>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[project.scripts]
+bcb-pipeline = "bcb_pipeline.cli:main"
+
+[tool.ruff]
+line-length = 100
+target-version = "py313"
