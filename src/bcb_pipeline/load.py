@@ -1,5 +1,5 @@
 import duckdb
-from datetime import date
+from datetime import date, timedelta
 
 CREATE_RAW_TABLE = """
 create table if not exists raw_observations (
@@ -27,6 +27,9 @@ from raw_observations
 where series_code = ?
 """
 
+BACKFILL_START = date(1995, 1, 1)
+LOOKBACK_DAYS = 90
+
 
 def connect() -> duckdb.DuckDBPyConnection:
     return duckdb.connect(DB_PATH)
@@ -45,3 +48,9 @@ def upsert_raw(con: duckdb.DuckDBPyConnection, series_code: int, rows: list[dict
 def get_watermark(con: duckdb.DuckDBPyConnection, series_code: int) -> date | None:
     result = con.execute(GET_WATERMARK, [series_code]).fetchone()
     return result[0]
+
+
+def compute_start(watermark: date | None) -> date:
+    if watermark is None:
+        return BACKFILL_START
+    return watermark - timedelta(days=LOOKBACK_DAYS)
