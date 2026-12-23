@@ -3,7 +3,7 @@ from datetime import date
 import duckdb
 import pytest
 
-from bcb_pipeline.load import compute_start, create_raw_table, upsert_raw
+from bcb_pipeline.load import compute_start, create_raw_table, get_watermark, upsert_raw
 
 
 @pytest.fixture
@@ -35,3 +35,14 @@ def test_upsert_updates_revised_value(con):
     upsert_raw(con, 433, [{"data": "01/01/2024", "valor": "0.50"}])
     valor = con.execute("select valor from raw_observations").fetchone()[0]
     assert valor == "0.50"
+
+
+def test_get_watermark_returns_none_when_series_has_no_rows(con):
+    assert get_watermark(con, 433) is None
+
+
+def test_get_watermark_returns_latest_date(con):
+    upsert_raw(
+        con, 433, [{"data": "01/03/2024", "valor": "0.42"}, {"data": "01/01/2024", "valor": "0.50"}]
+    )
+    assert get_watermark(con, 433) == date(2024, 3, 1)
