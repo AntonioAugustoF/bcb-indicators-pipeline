@@ -1,5 +1,6 @@
-import duckdb
 from datetime import date, timedelta
+
+import duckdb
 
 CREATE_RAW_TABLE = """
 create table if not exists raw_observations (
